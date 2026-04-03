@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Bot — Ricardo</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <span class="logo">⟁</span>
+      <div>
+        <h1>Trading Bot</h1>
+        <span id="mode-badge" class="badge demo">DEMO</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div id="connection-dot" class="dot offline"></div>
+      <span id="connection-label">Verbinden...</span>
+      <span id="last-updated" class="muted"></span>
+    </div>
+  </header>
+
+  <!-- ACCOUNT CARDS -->
+  <section class="cards-grid">
+    <div class="card">
+      <div class="card-label">Account saldo</div>
+      <div class="card-value" id="balance">—</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Ongerealiseerde P&L</div>
+      <div class="card-value" id="pnl">—</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Beschikbaar kapitaal</div>
+      <div class="card-value" id="available">—</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Volgende DCA</div>
+      <div class="card-value small" id="next-dca">—</div>
+    </div>
+  </section>
+
+  <!-- SIGNALS -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Markt signalen</h2>
+      <span class="muted">Bijgewerkt elke 60 sec</span>
+    </div>
+    <div id="signals-grid" class="signals-grid">
+      <div class="skeleton-signal"></div>
+      <div class="skeleton-signal"></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO CHART -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Portfolio waarde</h2>
+      <div class="chart-legend">
+        <span class="legend-dot" style="background:#6366f1"></span> Waarde
+        <span class="legend-dot" style="background:#22c55e; margin-left:12px"></span> Ingelegd
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="portfolio-chart"></canvas>
+    </div>
+    <div id="no-data-msg" class="no-data hidden">
+      Nog geen portfolio data — wordt gevuld zodra de eerste snapshot is genomen.
+    </div>
+  </section>
+
+  <!-- TRADE HISTORY -->
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Trade geschiedenis</h2>
+      <button id="run-btn" class="btn-primary" onclick="triggerNow()">
+        ▶ Nu uitvoeren
+      </button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Instrument</th>
+            <th>Richting</th>
+            <th>Grootte</th>
+            <th>Prijs</th>
+            <th>Waarde (€)</th>
+            <th>RSI</th>
+            <th>Signaal reden</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="trades-body">
+          <tr><td colspan="9" class="muted center">Laden...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

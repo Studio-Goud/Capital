@@ -1,0 +1,7 @@
+{
+  "capital_api_key": "JOUW_CAPITAL_API_KEY",
+  "capital_identifier": "jouw@email.com",
+  "capital_password": "JouwWachtwoord",
+  "demo_mode": true,
+  "monthly_budget_eur": 100
+}
